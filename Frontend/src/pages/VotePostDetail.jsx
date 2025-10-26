@@ -19,9 +19,9 @@ const VotePostDetail = () => {
   const [showFullReason, setShowFullReason] = useState(false);
 
   const API_URL =
-  import.meta.env.MODE === "production"
-    ? import.meta.env.VITE_API_URL_PROD
-    : "http://localhost:3000";
+    import.meta.env.MODE === "production"
+      ? import.meta.env.VITE_API_URL_PROD
+      : "http://localhost:3000";
 
 
   useEffect(() => {
@@ -64,85 +64,114 @@ const VotePostDetail = () => {
   const isVoted = vote.voters?.includes(user?.email);
 
   return (
-    <div className={`pt-20 min-h-screen px-4 md:px-10 ${isDarkMode ? 'bg-gray-900 text-white' : 'bg-gray-100 text-black'}`}>
-      <div className="max-w-3xl mx-auto bg-white dark:bg-slate-800 p-6 rounded-xl shadow-lg relative">
-        <h1 className="text-2xl font-bold mb-2 flex items-center gap-2">
-          <CircleUser className="w-8 h-8" />
-          {vote.name || "Unknown"}
-        </h1>
+    <div className={`pt-20 min-h-[1000px] px-4 md:px-10 ${isDarkMode ? 'bg-green-950 text-white' : 'bg-green-100 text-black'}`}>
+      <div className="flex-col flex sm:flex-row gap-4">
+        <div className={`max-w-3xl mx-auto ${isDarkMode ? 'text-white bg-[#001d17]' : 'text-black bg-white'} p-6 rounded-xl shadow-lg relative`}>
+          <h1 className="text-2xl font-bold mb-2 flex items-center gap-2">
+            <CircleUser className="w-8 h-8" />
+            {vote.name || "Unknown"}
+          </h1>
 
-        <div className="mb-4">
-          <p className="text-sm">
-            {vote.reason.length > 400 && !showFullReason ? (
-              <>
-                {vote.reason.slice(0, 400)}...
-                <button onClick={() => setShowFullReason(true)} className="text-green-500 w-fit bg-green-50 px-4 py-1 m-1 rounded-md ml-1 cursor-pointer">more</button>
-              </>
-            ) : (
-              <>
-                {vote.reason}
-                {vote.reason.length > 400 && (
-                  <button onClick={() => setShowFullReason(false)} className="text-blue-500 ml-1 underline">less</button>
-                )}
-              </>
-            )}
-          </p>
-        </div>
-
-        {vote.images?.length > 0 && (
-          <div className="mb-4 relative rounded overflow-hidden">
-            <div className="relative bg-center bg-cover bg-no-repeat" style={{ backgroundImage: `url(${vote.images[imgIndex]})`, filter: 'blur(8px)', height: '16rem' }}></div>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <img
-                src={vote.images[imgIndex]}
-                alt="vote visual"
-                className="max-h-64 max-w-full object-contain rounded shadow-lg z-10"
-              />
-              <button
-                className="absolute top-2 right-2 bg-white p-1 rounded-full shadow"
-                onClick={() => setFullView(true)}
-              >
-                <FiMaximize2 color="black" size={18} />
-              </button>
-              {vote.images.length > 1 && (
-                <div className="absolute bottom-2 right-2 text-xs bg-black/70 text-white px-2 py-0.5 rounded">
-                  {imgIndex + 1} / {vote.images.length}
-                </div>
+          <div className="mb-4">
+            <p className="text-sm">
+              {vote.reason.length > 400 && !showFullReason ? (
+                <>
+                  {vote.reason.slice(0, 400)}...
+                  <button onClick={() => setShowFullReason(true)} className="text-green-500 w-fit bg-green-50 px-4 py-1 m-1 rounded-md ml-1 cursor-pointer">more</button>
+                </>
+              ) : (
+                <>
+                  {vote.reason}
+                  {vote.reason.length > 400 && (
+                    <button onClick={() => setShowFullReason(false)} className="text-blue-500 ml-1 underline">less</button>
+                  )}
+                </>
               )}
-              {vote.images.length > 1 && (
-                <div className="absolute w-full flex justify-between px-2">
-                  <button onClick={() => handleImageNav('prev')} className="bg-black/50 text-white p-1 rounded-full"><FiChevronLeft /></button>
-                  <button onClick={() => handleImageNav('next')} className="bg-black/50 text-white p-1 rounded-full"><FiChevronRight /></button>
-                </div>
-              )}
-            </div>
+            </p>
           </div>
-        )}
 
-        <p className="text-sm text-gray-400 mb-2">
-          🗓️ {new Date(vote.start_date).toLocaleDateString()} — {new Date(vote.end_date).toLocaleDateString()}
-        </p>
+          {vote.images?.length > 0 && (
+            <div className="mb-4 relative rounded overflow-hidden">
+              <div className="relative bg-center bg-cover bg-no-repeat" style={{ backgroundImage: `url(${vote.images[imgIndex]})`, filter: 'blur(8px)', height: '16rem' }}></div>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <img
+                  src={vote.images[imgIndex]}
+                  alt="vote visual"
+                  className="max-h-64 max-w-full object-contain rounded shadow-lg z-10"
+                />
+                <button
+                  className="absolute top-2 right-2 bg-white p-1 rounded-full shadow"
+                  onClick={() => setFullView(true)}
+                >
+                  <FiMaximize2 color="black" size={18} />
+                </button>
+                {vote.images.length > 1 && (
+                  <div className="absolute bottom-2 right-2 text-xs bg-black/70 text-white px-2 py-0.5 rounded">
+                    {imgIndex + 1} / {vote.images.length}
+                  </div>
+                )}
+                {vote.images.length > 1 && (
+                  <div className="absolute w-full flex justify-between px-2">
+                    <button onClick={() => handleImageNav('prev')} className="bg-black/50 text-white p-1 rounded-full"><FiChevronLeft /></button>
+                    <button onClick={() => handleImageNav('next')} className="bg-black/50 text-white p-1 rounded-full"><FiChevronRight /></button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
-        <p className="text-sm mb-4">Total Votes: {vote.totalVotes}</p>
+          <p className="text-sm text-gray-400 mb-2">
+            🗓️ {new Date(vote.start_date).toLocaleDateString()} — {new Date(vote.end_date).toLocaleDateString()}
+          </p>
 
-        <div className="flex justify-between items-center">
-          <button
-            onClick={handleShare}
-            className="flex items-center gap-2 px-4 py-2 border rounded-md hover:bg-gray-200 dark:hover:bg-slate-600"
-          >
-            <FiShare2 /> Share
-          </button>
-          <button
-            onClick={() => toast.info("Voting from detail page not implemented.")}
-            className={`px-4 py-2 rounded-md text-sm font-medium ${
-              isVoted ? "bg-red-600 hover:bg-red-700 text-white" : "bg-emerald-500 hover:bg-emerald-600 text-white"
-            }`}
-          >
-            {isVoted ? "Withdraw" : "Vote"}
-          </button>
+          <p className="text-sm mb-4">Total Votes: {vote.totalVotes}</p>
+
+          <div className="flex justify-between items-center">
+            <button
+              onClick={handleShare}
+              className="flex items-center gap-2 px-4 py-2 border rounded-md hover:bg-gray-200 dark:hover:bg-slate-600"
+            >
+              <FiShare2 /> Share
+            </button>
+            <button
+              onClick={async () => {
+                if (!user) {
+                  toast.info("Please login to vote");
+                  return;
+                }
+                try {
+                  const res = await axios.post(
+                    `${API_URL}/api/votes/${vote._id}/toggle`,
+                    {},
+                    {
+                      withCredentials: true,
+                      headers: {
+                        'x-user-email': user.email,
+                      },
+                    }
+                  );
+                  setVote((prev) => ({
+                    ...prev,
+                    voters: res.data.voters,
+                    totalVotes: res.data.totalVotes,
+                  }));
+                } catch (err) {
+                  console.error(err);
+                  toast.error("Failed to update vote status");
+                }
+              }}
+              className={`px-4 py-2 rounded-md text-sm font-medium ${isVoted ? "bg-red-600 hover:bg-red-700 text-white" : "bg-emerald-500 hover:bg-emerald-600 text-white"
+                }`}
+            >
+              {isVoted ? "Withdraw" : "Vote"}
+            </button>
+
+          </div>
         </div>
-      </div>
 
+         <div className='mx-auto my-1'><img src="/appfeature.jpg" className="w-56 sm:w-[400px] rounded-2xl" alt="" />
+      </div>
+      </div>
       {fullView && (
         <div className="fixed inset-0 z-50 bg-black bg-opacity-90 flex items-center justify-center" onClick={() => setFullView(false)}>
           <img src={vote.images[imgIndex]} alt="fullscreen" className="max-h-[90vh] max-w-[90vw] object-contain rounded" />
